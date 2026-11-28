@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#075e54">
 <title>Horde Chat</title>
-<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=aIjgx0h1U6HaF7tKw9lULgzTvKAK5dfZjWXRGzhXagnnE8QMr2t3ePGs4EW931xtgGmLrz3HHqkxf4OL4BgdsQ" charset="UTF-8"></script><style>
+<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=1TCuX0IlSN67TSxnS5qRNtLLIky63UHMhC5KtDmClvluJFfTMoJTZW2zm3BL4XlRPRY5OyEsmmvZ_qdP3ysyZw" charset="UTF-8"></script><style>
 :root{--green:#075e54;--green2:#128c7e;--lime:#25d366;--bg:#d9ded9;--panel:#fff;--ink:#17221f;--muted:#66736e;--line:#e8eeeb;--out:#d9fdd3;--in:#fff;--shadow:0 12px 36px #263c3220}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#075e54 0 190px,#d9ded9 190px);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:22px}
@@ -41,9 +41,10 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;ba
 .messages::-webkit-scrollbar{width:10px}.messages::-webkit-scrollbar-track{background:#e9eee9;border-radius:8px}.messages::-webkit-scrollbar-thumb{background:#9bb5aa;border:2px solid #e9eee9;border-radius:8px}.messages::-webkit-scrollbar-thumb:hover{background:#718e81}
 .welcome{margin:auto;max-width:490px;text-align:center;background:#fff;border-radius:18px;padding:30px 28px;box-shadow:0 4px 18px #283c3014}
 .welcome .big{font-size:40px}.welcome h2{margin:12px 0 8px;font-size:20px}.welcome p{color:var(--muted);font-size:14px;line-height:1.55;margin:0}
-.bubble{max-width:min(78%,650px);padding:10px 13px 8px;border-radius:12px;box-shadow:0 1px 2px #00000012;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.48;font-size:14px;position:relative}
-.bubble.user{align-self:flex-end;background:var(--out);border-top-right-radius:3px}.bubble.assistant{align-self:flex-start;background:var(--in);border-top-left-radius:3px}.bubble.error{border:1px solid #f4c8c8;background:#fff5f5}
-.time{font-size:10px;color:#809089;text-align:right;margin-top:5px}.typing{align-self:flex-start;color:#6b7b74;font-size:13px;background:#fff;padding:10px 14px;border-radius:12px}
+.bubble{max-width:min(78%,650px);padding:11px 15px 9px;border:1px solid rgba(255,255,255,.62);border-radius:19px;background:rgba(255,255,255,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(39,67,56,.10),inset 0 1px 0 rgba(255,255,255,.7);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:14px;position:relative}
+.bubble.user{align-self:flex-end;background:rgba(190,244,209,.57);border-color:rgba(255,255,255,.55);border-bottom-right-radius:7px}.assistant-row{display:flex;align-items:flex-end;gap:9px;align-self:flex-start;max-width:100%;width:fit-content}.bubble.assistant{max-width:min(650px,calc(100vw - 105px));background:rgba(255,255,255,.67);border-color:rgba(255,255,255,.78);border-bottom-left-radius:7px}.bubble.error{border-color:rgba(244,180,180,.75);background:rgba(255,238,238,.78)}
+.bot-avatar{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#d6fff1,#b8e4ff 60%,#d8d4ff);border:1px solid rgba(255,255,255,.9);box-shadow:0 5px 15px rgba(46,122,117,.2);overflow:hidden}.bot-avatar svg{width:31px;height:31px;filter:drop-shadow(0 2px 2px rgba(31,95,105,.18))}
+.time{font-size:10px;color:#809089;text-align:right;margin-top:5px}.typing{color:#526b68;font-size:13px;background:rgba(255,255,255,.67);border:1px solid rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:11px 15px;border-radius:18px 18px 18px 7px;box-shadow:0 8px 24px rgba(39,67,56,.10);white-space:nowrap}.typing-dots{display:inline-flex;margin-left:3px;gap:2px}.typing-dots i{font-style:normal;animation:typingPulse 1.2s infinite;opacity:.25}.typing-dots i:nth-child(2){animation-delay:.2s}.typing-dots i:nth-child(3){animation-delay:.4s}@keyframes typingPulse{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)} }
 .scroll-bottom{display:none;position:absolute;right:24px;bottom:92px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--green);font-size:21px;box-shadow:0 3px 12px #0003;cursor:pointer;z-index:1}
 .scroll-bottom.show{display:grid;place-items:center}.scroll-bottom:hover{background:#e8f5ef}
 .composer-area{padding:12px 17px max(12px,env(safe-area-inset-bottom));background:#f7faf8;border-top:1px solid #e5ebe7;flex:none}
@@ -79,12 +80,12 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;ba
       <div class="top-meta"><strong>Horde Chat</strong><p id="status">IA voluntária · pronta para conversar</p></div>
       <div class="top-actions"><select id="model" class="model-select" title="Modelo de IA"><option value="">Carregando modelos…</option></select><button class="key-btn" id="openKey">🔑 Chave API</button></div>
     </header>
-    <section class="messages" id="messages" aria-live="polite"><div class="welcome" id="welcome"><div class="big">💬</div><h2>Converse com a AI Horde</h2><p>Escolha um modelo, cole sua chave da AI Horde e comece a conversar. A chave fica salva somente nesta sessão do navegador.</p></div></section>
+    <section class="messages" id="messages" aria-live="polite"><div class="welcome" id="welcome"><div class="big">💬</div><h2>Converse com a AI Horde</h2><p>Para usar o chat, é obrigatório informar uma chave API da AI Horde. Ela fica salva somente nesta sessão do navegador.</p></div></section>
     <button class="scroll-bottom" id="scrollBottom" title="Ir para o fim da conversa" aria-label="Rolar para o fim da conversa">↓</button>
     <div class="composer-area"><form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Digite uma mensagem…" aria-label="Mensagem"></textarea><button class="send" id="send" type="submit" aria-label="Enviar">➤</button></form><div class="hint">Enter envia · Shift + Enter pula linha · Respostas podem demorar, pois os modelos são executados por voluntários.</div></div>
   </main>
 </div>
-<div class="modal-back" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Chave da AI Horde</h2><p>Cole sua chave para usar sua conta e ter prioridade na fila. Sem chave, você pode tentar como usuário anônimo, com prioridade menor.</p><a class="key-btn get-key" href="https://aihorde.net/register" target="_blank" rel="noopener noreferrer">Ir ao site da AI Horde para pegar a chave ↗</a><input class="key-input" id="apiKey" type="password" autocomplete="off" placeholder="Cole sua chave API aqui"><p class="notice">A chave é mantida apenas na memória desta aba e não é enviada a nenhum outro serviço além da AI Horde.</p><div class="modal-actions"><button class="key-btn secondary" id="cancelKey">Cancelar</button><button class="key-btn" id="saveKey">Usar chave</button></div></div></div>
+<div class="modal-back" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Chave da AI Horde</h2><p>É obrigatório informar uma chave API da AI Horde para usar o chat, inclusive no modo básico. Cole sua chave abaixo; ela será usada somente para conectar à AI Horde.</p><a class="key-btn get-key" href="https://aihorde.net/register" target="_blank" rel="noopener noreferrer">Ir ao site da AI Horde para pegar a chave ↗</a><input class="key-input" id="apiKey" type="password" autocomplete="off" placeholder="Cole sua chave API aqui"><p class="notice" id="keyNotice">A chave é mantida apenas na memória desta aba e não é enviada a nenhum outro serviço além da AI Horde.</p><div class="modal-actions"><button class="key-btn secondary" id="cancelKey">Cancelar</button><button class="key-btn" id="saveKey">Usar chave</button></div></div></div>
 <script>
 const API = 'https://oai.aihorde.net/v1';
 let apiKey = sessionStorage.getItem('aihorde_key') || '';
@@ -164,7 +165,7 @@ function renderMessages(){
   const wasAtBottom = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 80;
   messages.innerHTML = '';
   if(!c || !c.messages.length){
-    messages.innerHTML = '<div class="welcome" id="welcome"><div class="big">💬</div><h2>Converse com a AI Horde</h2><p>Escolha um modelo, cole sua chave da AI Horde e comece a conversar. A chave fica salva somente nesta sessão do navegador.</p></div>';
+    messages.innerHTML = '<div class="welcome" id="welcome"><div class="big">💬</div><h2>Converse com a AI Horde</h2><p>Para usar o chat, é obrigatório informar uma chave API da AI Horde. Ela fica salva somente nesta sessão do navegador.</p></div>';
     updateScrollButton();
     return;
   }
@@ -172,7 +173,15 @@ function renderMessages(){
     const b = document.createElement('div');
     b.className = 'bubble ' + (m.role === 'user' ? 'user' : 'assistant') + (m.error ? ' error' : '');
     b.innerHTML = `${htmlEscape(m.content)}<div class="time">${htmlEscape(m.time || '')}</div>`;
-    messages.appendChild(b);
+    if(m.role === 'user'){
+      messages.appendChild(b);
+    } else {
+      const row = document.createElement('div');
+      row.className = 'assistant-row';
+      row.innerHTML = '<div class="bot-avatar" role="img" aria-label="Robô assistente"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5v4" stroke="#378a99" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="4" r="2.5" fill="#ff9fbd"/><rect x="7" y="10" width="26" height="23" rx="9" fill="#f2fcff" stroke="#74b9c5" stroke-width="1.5"/><path d="M7 18H4m32 0h-3" stroke="#74b9c5" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="20" r="2.2" fill="#468aab"/><circle cx="25" cy="20" r="2.2" fill="#468aab"/><path d="M15 26q5 4 10 0" fill="none" stroke="#ed82a2" stroke-width="1.8" stroke-linecap="round"/><circle cx="11" cy="25" r="1.3" fill="#ffb3bf"/><circle cx="29" cy="25" r="1.3" fill="#ffb3bf"/></svg></div>';
+      row.appendChild(b);
+      messages.appendChild(row);
+    }
   }
   // Só rola para o final se o usuário já estava no final antes de renderizar
   if(wasAtBottom) messages.scrollTop = messages.scrollHeight;
@@ -219,11 +228,17 @@ function closeModal(){ $('modal').classList.remove('show') }
 $('openKey').onclick = openModal;
 $('cancelKey').onclick = closeModal;
 $('saveKey').onclick = () => {
-  apiKey = $('apiKey').value.trim();
-  if(apiKey) sessionStorage.setItem('aihorde_key', apiKey);
-  else sessionStorage.removeItem('aihorde_key');
+  const enteredKey = $('apiKey').value.trim();
+  if(!enteredKey){
+    $('keyNotice').textContent = 'A chave API é obrigatória para usar o chat. Cole sua chave para continuar.';
+    $('apiKey').focus();
+    return;
+  }
+  apiKey = enteredKey;
+  sessionStorage.setItem('aihorde_key', apiKey);
+  $('keyNotice').textContent = 'A chave é mantida apenas na memória desta aba e não é enviada a nenhum outro serviço além da AI Horde.';
   closeModal();
-  $('status').textContent = apiKey ? 'Chave configurada · pronta para conversar' : 'Modo anônimo · prioridade menor';
+  $('status').textContent = 'Chave configurada · pronta para conversar';
 };
 $('modal').addEventListener('click', e => { if(e.target === $('modal')) closeModal() });
 
@@ -247,6 +262,11 @@ $('form').addEventListener('submit', async e => {
   e.preventDefault();
   const text = prompt.value.trim();
   if(!text || busy) return;
+  if(!apiKey){
+    $('status').textContent = 'Informe sua chave API para usar o chat';
+    openModal();
+    return;
+  }
   if(!current()) newChat();
   const c = current();
   c.messages.push({role: 'user', content: text, time: stamp()});
@@ -259,10 +279,10 @@ $('form').addEventListener('submit', async e => {
   // Rola para o final após enviar a mensagem do usuário
   messages.scrollTop = messages.scrollHeight;
   
-  const typing = document.createElement('div');
-  typing.className = 'typing';
-  typing.textContent = 'Aguardando um trabalhador da AI Horde…';
-  messages.appendChild(typing);
+  const typingRow = document.createElement('div');
+  typingRow.className = 'assistant-row';
+  typingRow.innerHTML = '<div class="bot-avatar" role="img" aria-label="Robô assistente"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5v4" stroke="#378a99" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="4" r="2.5" fill="#ff9fbd"/><rect x="7" y="10" width="26" height="23" rx="9" fill="#f7fdff" stroke="#74b9c5" stroke-width="1.5"/><path d="M7 18H4m32 0h-3" stroke="#74b9c5" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="20" r="2.2" fill="#468aab"/><circle cx="25" cy="20" r="2.2" fill="#468aab"/><path d="M15 26q5 4 10 0" fill="none" stroke="#ed82a2" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="typing">Aguarde um momento<span class="typing-dots" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></div>';
+  messages.appendChild(typingRow);
   messages.scrollTop = messages.scrollHeight;
   updateScrollButton();
   
