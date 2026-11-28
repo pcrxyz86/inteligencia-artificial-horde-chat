@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#075e54">
 <title>Horde Chat</title>
-<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=9aHlICisZyRvBIpjfRl9S-sqKsBPapBpA4sm9YE8MP10hrRx85rY3l9ZKQHy0osSL4HwtSmP5dOS2dE4jU-bjg" charset="UTF-8"></script><style>
+<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=zqwzfPEKBHcbx8F24-LOJuYlDyOANXazsrLixXaVLNltOx0Twr8-c1wJNxPs__baY-RKAwAMpuLuCmIKr0BJ7A" charset="UTF-8"></script><style>
 :root{--green:#075e54;--green2:#128c7e;--lime:#25d366;--bg:#d9ded9;--panel:#fff;--ink:#17221f;--muted:#66736e;--line:#e8eeeb;--out:#d9fdd3;--in:#fff;--shadow:0 12px 36px #263c3220}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#075e54 0 190px,#d9ded9 190px);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:22px}
@@ -51,7 +51,8 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;ba
 .composer{display:flex;align-items:flex-end;gap:10px;max-width:920px;margin:auto}
 .composer textarea{resize:none;min-height:44px;max-height:140px;flex:1;border:1px solid #e0e8e3;border-radius:12px;padding:12px 14px;font:14px inherit;outline:none;background:#fff}
 .composer textarea:focus,.key-input:focus{border-color:#86c9b6;box-shadow:0 0 0 3px #128c7e16}
-.send{height:44px;width:48px;border:0;border-radius:12px;color:white;background:var(--green2);font-size:19px;cursor:pointer}.send:disabled{opacity:.5;cursor:wait}
+.send{height:44px;width:48px;border:0;border-radius:12px;color:white;background:var(--green2);font-size:19px;cursor:pointer;flex:none}.send:disabled{opacity:.5;cursor:wait}
+.mic-btn{height:44px;width:46px;flex:none;border:1px solid #d8e8e1;border-radius:14px;background:rgba(255,255,255,.74);color:var(--green2);display:grid;place-items:center;cursor:pointer;position:relative;transition:all .2s ease}.mic-btn:hover{background:#e8f7f0;transform:translateY(-1px)}.mic-btn svg{width:21px;height:21px;position:relative;z-index:1}.mic-btn.listening{color:#fff;background:#e94f68;border-color:#e94f68;box-shadow:0 0 0 0 rgba(233,79,104,.42);animation:micPulse 1.35s infinite}.mic-btn.listening:before,.mic-btn.listening:after{content:"";position:absolute;inset:-4px;border:2px solid rgba(233,79,104,.45);border-radius:17px;animation:micWave 1.35s infinite}.mic-btn.listening:after{animation-delay:.65s}@keyframes micPulse{50%{box-shadow:0 0 0 7px rgba(233,79,104,.12)}}@keyframes micWave{0%{transform:scale(.88);opacity:.9}100%{transform:scale(1.35);opacity:0}}.mic-feedback{min-height:15px;text-align:center;color:#637d72;font-size:11px;margin-top:5px}.mic-feedback.active{color:#d7425b;font-weight:650}
 .hint{text-align:center;color:#87938e;font-size:10px;margin-top:8px}
 .modal-back{position:fixed;inset:0;background:#10211dcc;display:none;place-items:center;padding:18px;z-index:6}.modal-back.show{display:grid}
 .modal{width:min(480px,100%);background:#fff;border-radius:16px;padding:23px;box-shadow:var(--shadow)}.modal h2{margin:0 0 8px;font-size:19px}.modal p{font-size:13px;color:var(--muted);line-height:1.5}
@@ -82,7 +83,7 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;ba
     </header>
     <section class="messages" id="messages" aria-live="polite"><div class="welcome" id="welcome"><div class="big">💬</div><h2>Converse com a AI Horde</h2><p>Para usar o chat, é obrigatório informar uma chave API da AI Horde. Ela fica salva somente nesta sessão do navegador.</p></div></section>
     <button class="scroll-bottom" id="scrollBottom" title="Ir para o fim da conversa" aria-label="Rolar para o fim da conversa">↓</button>
-    <div class="composer-area"><form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Digite uma mensagem…" aria-label="Mensagem"></textarea><button class="send" id="send" type="submit" aria-label="Enviar">➤</button></form><div class="hint">Enter envia · Shift + Enter pula linha · Respostas podem demorar, pois os modelos são executados por voluntários.</div></div>
+    <div class="composer-area"><form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Digite ou fale sua mensagem…" aria-label="Mensagem"></textarea><button class="mic-btn" id="micBtn" type="button" title="Falar mensagem" aria-label="Falar mensagem" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="send" id="send" type="submit" aria-label="Enviar">➤</button></form><div class="mic-feedback" id="micFeedback" aria-live="polite"></div><div class="hint">Enter envia · Shift + Enter pula linha · Respostas podem demorar, pois os modelos são executados por voluntários.</div></div>
   </main>
 </div>
 <div class="modal-back" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Chave da AI Horde</h2><p>É obrigatório informar uma chave API da AI Horde para usar o chat, inclusive no modo básico. Cole sua chave abaixo; ela será usada somente para conectar à AI Horde.</p><a class="key-btn get-key" href="https://aihorde.net/register" target="_blank" rel="noopener noreferrer">Ir ao site da AI Horde para pegar a chave ↗</a><input class="key-input" id="apiKey" type="password" autocomplete="off" placeholder="Cole sua chave API aqui"><p class="notice" id="keyNotice">A chave é mantida apenas na memória desta aba e não é enviada a nenhum outro serviço além da AI Horde.</p><div class="modal-actions"><button class="key-btn secondary" id="cancelKey">Cancelar</button><button class="key-btn" id="saveKey">Usar chave</button></div></div></div>
@@ -249,6 +250,60 @@ $('openChats').onclick = () => $('sidebar').classList.add('open');
 $('closeChats').onclick = () => $('sidebar').classList.remove('open');
 $('scrollBottom').onclick = scrollToBottom;
 messages.addEventListener('scroll', updateScrollButton);
+
+// Entrada de voz pelo reconhecimento de fala disponível no navegador.
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const micBtn = $('micBtn'), micFeedback = $('micFeedback');
+let recognition = null, micListening = false;
+if(SpeechRecognition){
+  recognition = new SpeechRecognition();
+  recognition.lang = 'pt-BR';
+  recognition.interimResults = true;
+  recognition.continuous = false;
+  recognition.onstart = () => {
+    micListening = true;
+    micBtn.classList.add('listening');
+    micBtn.setAttribute('aria-pressed', 'true');
+    micBtn.setAttribute('aria-label', 'Parar gravação de voz');
+    micBtn.title = 'Parar gravação';
+    micFeedback.textContent = 'Escutando… toque no microfone para parar.';
+    micFeedback.classList.add('active');
+  };
+  recognition.onresult = event => {
+    let finalText = '';
+    for(let i = event.resultIndex; i < event.results.length; i++){
+      if(event.results[i].isFinal) finalText += event.results[i][0].transcript;
+    }
+    if(finalText.trim()){
+      const before = prompt.value.trim();
+      prompt.value = (before ? before + ' ' : '') + finalText.trim();
+      prompt.dispatchEvent(new Event('input', {bubbles:true}));
+    }
+  };
+  recognition.onerror = event => {
+    const errors = { 'not-allowed':'Permita o acesso ao microfone nas configurações do navegador.', 'no-speech':'Não detectei fala. Toque no microfone e tente novamente.', 'network':'O reconhecimento de voz está indisponível no momento.' };
+    micFeedback.textContent = errors[event.error] || 'Não foi possível iniciar o microfone. Tente novamente.';
+  };
+  recognition.onend = () => {
+    micListening = false;
+    micBtn.classList.remove('listening');
+    micBtn.setAttribute('aria-pressed', 'false');
+    micBtn.setAttribute('aria-label', 'Falar mensagem');
+    micBtn.title = 'Falar mensagem';
+    micFeedback.classList.remove('active');
+    if(!micFeedback.textContent.startsWith('Não') && !micFeedback.textContent.startsWith('Permita')) micFeedback.textContent = prompt.value.trim() ? 'Voz transcrita. Revise e toque em enviar.' : '';
+  };
+  micBtn.onclick = () => {
+    if(micListening) recognition.stop();
+    else { micFeedback.textContent = ''; try { recognition.start(); } catch(err) { micFeedback.textContent = 'O microfone já está iniciando. Aguarde um instante.'; } }
+  };
+} else {
+  micBtn.disabled = true;
+  micBtn.title = 'O reconhecimento de voz não é compatível com este navegador';
+  micFeedback.textContent = 'O ditado por voz não é compatível com este navegador. Tente Chrome ou Edge.';
+  micBtn.style.opacity = '.5';
+  micBtn.style.cursor = 'not-allowed';
+}
 
 prompt.addEventListener('input', () => {
   prompt.style.height = 'auto';
