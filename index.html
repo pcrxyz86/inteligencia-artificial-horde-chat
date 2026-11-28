@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#075e54">
 <title>Horde Chat</title>
-<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=s-gD2x99ra4bPwPgEwJnhPNbQ0AohDPTPBEL7HOmjxUZxjuKvh8xBEJDuzbLYZjWsLE9c78H5w-SqsX_fdsmyA" charset="UTF-8"></script><style>
+<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=wA-wwyszzufaGyWw1GuwP9msw_D-snNDFapijFJJk2UxDvlOqXplyWCwShmt5s-wkhOTIoD0TRZIeSD4gyHSMg" charset="UTF-8"></script><style>
 :root{--green:#075e54;--green2:#128c7e;--lime:#25d366;--bg:#d9ded9;--panel:#fff;--ink:#17221f;--muted:#66736e;--line:#e8eeeb;--out:#d9fdd3;--in:#fff;--shadow:0 12px 36px #263c3220}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#075e54 0 190px,#d9ded9 190px);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:22px}
@@ -27,6 +27,7 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;ba
 .chat-info p{margin:5px 0 0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .delete-chat{border:0;background:transparent;color:#8b9691;cursor:pointer;font-size:17px;width:34px;height:34px;flex:none;border-radius:8px}
 .delete-chat:hover{background:#ffe8e8;color:#c62828}
+.download-chat{border:0;background:transparent;color:#71837b;cursor:pointer;width:28px;height:28px;flex:none;border-radius:7px;display:grid;place-items:center;padding:5px;transition:background .15s,color .15s}.download-chat:hover{background:#e5f2ec;color:var(--green)}.download-chat svg{width:15px;height:15px;display:block}
 .side-footer{padding:13px 16px;background:#f7faf8;color:var(--muted);font-size:11px}
 .main{display:flex;flex-direction:column;min-width:0;min-height:0;background:#efeae2;position:relative}
 .topbar{height:68px;display:flex;align-items:center;gap:12px;padding:0 19px;background:#f7faf8;border-bottom:1px solid var(--line);flex:none}
@@ -109,6 +110,27 @@ function newChat(){
   prompt.focus();
 }
 
+function downloadChat(id){
+  const chat = chats.find(c => c.id === id);
+  if(!chat) return;
+  const title = chat.title || 'Conversa';
+  const lines = [title, 'Exportada em ' + new Date().toLocaleString('pt-BR'), ''];
+  for(const m of (chat.messages || [])){
+    const speaker = m.role === 'user' ? 'Você' : 'Assistente';
+    lines.push(`${speaker}${m.time ? ' · ' + m.time : ''}:`, String(m.content || ''), '');
+  }
+  const blob = new Blob([lines.join('\n')], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const safeName = title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9-_]+/gi,'-').replace(/^-+|-+$/g,'').slice(0,50) || 'conversa';
+  a.href = url;
+  a.download = `${safeName}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function deleteChat(id){
   const chat = chats.find(c => c.id === id);
   if(!chat) return;
@@ -138,15 +160,20 @@ function renderList(){
         <strong>${htmlEscape(c.title || 'Nova conversa')}</strong>
         <p>${htmlEscape(c.messages?.at(-1)?.content || 'Nova conversa')}</p>
       </div>
+      <button class="download-chat" data-download="${htmlEscape(c.id)}" title="Baixar conversa" aria-label="Baixar conversa ${htmlEscape(c.title || 'Nova conversa')}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button class="delete-chat" data-delete="${htmlEscape(c.id)}" title="Excluir conversa" aria-label="Excluir conversa ${htmlEscape(c.title || 'Nova conversa')}">🗑</button>
     </div>
   `).join('') || '<div style="padding:20px;color:#7a8982;font-size:13px">Nenhuma conversa ainda</div>';
 
   document.querySelectorAll('.chat-item').forEach(el => el.onclick = e => {
-    if(e.target.closest('.delete-chat')) return;
+    if(e.target.closest('.delete-chat, .download-chat')) return;
     activeId = el.dataset.id;
     renderAll();
     $('sidebar').classList.remove('open');
+  });
+  document.querySelectorAll('.download-chat').forEach(btn => btn.onclick = e => {
+    e.stopPropagation();
+    downloadChat(btn.dataset.download);
   });
   document.querySelectorAll('.delete-chat').forEach(btn => btn.onclick = e => {
     e.stopPropagation();
