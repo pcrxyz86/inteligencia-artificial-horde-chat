@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#075e54">
 <title>Horde Chat</title>
-<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=7qBBsT7M1UwyELwCqGAYAyFK2sg1lqv328VbTQuv4SHG3OxztHDgBioiQ9U52HM51sOO_2xpW7HxPsepN6RWig" charset="UTF-8"></script><style>
+<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=aIjgx0h1U6HaF7tKw9lULgzTvKAK5dfZjWXRGzhXagnnE8QMr2t3ePGs4EW931xtgGmLrz3HHqkxf4OL4BgdsQ" charset="UTF-8"></script><style>
 :root{--green:#075e54;--green2:#128c7e;--lime:#25d366;--bg:#d9ded9;--panel:#fff;--ink:#17221f;--muted:#66736e;--line:#e8eeeb;--out:#d9fdd3;--in:#fff;--shadow:0 12px 36px #263c3220}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#075e54 0 190px,#d9ded9 190px);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:22px}
@@ -84,7 +84,7 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;ba
     <div class="composer-area"><form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Digite uma mensagem…" aria-label="Mensagem"></textarea><button class="send" id="send" type="submit" aria-label="Enviar">➤</button></form><div class="hint">Enter envia · Shift + Enter pula linha · Respostas podem demorar, pois os modelos são executados por voluntários.</div></div>
   </main>
 </div>
-<div class="modal-back" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Chave da AI Horde</h2><p>Cole sua chave para usar sua conta e ter prioridade na fila. Sem chave, você pode tentar como usuário anônimo, com prioridade menor.</p><a class="key-btn get-key" href="https://aihorde.net/registernum" target="_blank" rel="noopener noreferrer">Ir ao site da AI Horde para pegar a chave ↗</a><input class="key-input" id="apiKey" type="password" autocomplete="off" placeholder="Cole sua chave API aqui"><p class="notice">A chave é mantida apenas na memória desta aba e não é enviada a nenhum outro serviço além da AI Horde.</p><div class="modal-actions"><button class="key-btn secondary" id="cancelKey">Cancelar</button><button class="key-btn" id="saveKey">Usar chave</button></div></div></div>
+<div class="modal-back" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Chave da AI Horde</h2><p>Cole sua chave para usar sua conta e ter prioridade na fila. Sem chave, você pode tentar como usuário anônimo, com prioridade menor.</p><a class="key-btn get-key" href="https://aihorde.net/register" target="_blank" rel="noopener noreferrer">Ir ao site da AI Horde para pegar a chave ↗</a><input class="key-input" id="apiKey" type="password" autocomplete="off" placeholder="Cole sua chave API aqui"><p class="notice">A chave é mantida apenas na memória desta aba e não é enviada a nenhum outro serviço além da AI Horde.</p><div class="modal-actions"><button class="key-btn secondary" id="cancelKey">Cancelar</button><button class="key-btn" id="saveKey">Usar chave</button></div></div></div>
 <script>
 const API = 'https://oai.aihorde.net/v1';
 let apiKey = sessionStorage.getItem('aihorde_key') || '';
