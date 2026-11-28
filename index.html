@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#075e54">
+<title>Horde Chat</title>
+<style>
+:root{--green:#075e54;--green2:#128c7e;--lime:#25d366;--bg:#d9ded9;--panel:#fff;--ink:#17221f;--muted:#66736e;--line:#e8eeeb;--out:#d9fdd3;--in:#fff;--shadow:0 12px 36px #263c3220}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#075e54 0 190px,#d9ded9 190px);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:22px}
+.app{width:min(1240px,100%);height:min(850px,calc(100dvh - 44px));min-height:560px;background:var(--panel);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:310px 1fr;box-shadow:var(--shadow)}
+.sidebar{border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.side-head{height:68px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:#f7faf8;flex:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.logo{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--green2);font-size:19px}
+.iconbtn{border:0;background:transparent;color:#64716c;cursor:pointer;font-size:20px;padding:8px;border-radius:50%}
+.iconbtn:hover{background:#e9efec}
+.search{padding:12px 14px;background:#fff}
+.search input{width:100%;border:0;background:#f2f5f3;border-radius:9px;padding:11px 13px;font-size:14px;outline:none}
+.chat-list{overflow:auto;flex:1}
+.chat-item{padding:13px 12px 13px 17px;display:flex;gap:12px;align-items:center;border-bottom:1px solid #f1f3f2;cursor:pointer}
+.chat-item.active,.chat-item:hover{background:#f3f7f5}
+.avatar{width:45px;height:45px;border-radius:50%;background:#d7eee8;color:var(--green);display:grid;place-items:center;font-size:20px;flex:none}
+.chat-info{min-width:0;flex:1}
+.chat-info strong{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-info p{margin:5px 0 0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.delete-chat{border:0;background:transparent;color:#8b9691;cursor:pointer;font-size:17px;width:34px;height:34px;flex:none;border-radius:8px}
+.delete-chat:hover{background:#ffe8e8;color:#c62828}
+.side-footer{padding:13px 16px;background:#f7faf8;color:var(--muted);font-size:11px}
+.main{display:flex;flex-direction:column;min-width:0;background:#efeae2;position:relative}
+.topbar{height:68px;display:flex;align-items:center;gap:12px;padding:0 19px;background:#f7faf8;border-bottom:1px solid var(--line);flex:none}
+.top-meta{min-width:0;flex:1}
+.top-meta strong{font-size:15px}
+.top-meta p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.top-actions{display:flex;align-items:center;gap:8px}
+.model-select{max-width:240px;padding:9px 10px;border:1px solid #dce5e0;border-radius:9px;background:white;font-size:12px;color:#26332e;outline:none}
+.key-btn,.new-btn{border:0;background:var(--green2);color:#fff;border-radius:9px;padding:10px 13px;font-weight:650;cursor:pointer}
+.key-btn:hover,.new-btn:hover{background:var(--green)}
+.messages{flex:1;overflow-y:auto;overflow-x:hidden;padding:26px clamp(16px,5vw,70px);display:flex;flex-direction:column;gap:12px;background-color:#efeae2;background-image:radial-gradient(#d8d0c2 0.55px,transparent .55px);background-size:14px 14px;scroll-behavior:smooth}
+.welcome{margin:auto;max-width:490px;text-align:center;background:#fff;border-radius:18px;padding:30px 28px;box-shadow:0 4px 18px #283c3014}
+.welcome .big{font-size:40px}.welcome h2{margin:12px 0 8px;font-size:20px}.welcome p{color:var(--muted);font-size:14px;line-height:1.55;margin:0}
+.bubble{max-width:min(78%,650px);padding:10px 13px 8px;border-radius:12px;box-shadow:0 1px 2px #00000012;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.48;font-size:14px;position:relative}
+.bubble.user{align-self:flex-end;background:var(--out);border-top-right-radius:3px}.bubble.assistant{align-self:flex-start;background:var(--in);border-top-left-radius:3px}.bubble.error{border:1px solid #f4c8c8;background:#fff5f5}
+.time{font-size:10px;color:#809089;text-align:right;margin-top:5px}.typing{align-self:flex-start;color:#6b7b74;font-size:13px;background:#fff;padding:10px 14px;border-radius:12px}
+.scroll-bottom{display:none;position:absolute;right:24px;bottom:92px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--green);font-size:21px;box-shadow:0 3px 12px #0003;cursor:pointer;z-index:1}
+.scroll-bottom.show{display:grid;place-items:center}.scroll-bottom:hover{background:#e8f5ef}
+.composer-area{padding:12px 17px max(12px,env(safe-area-inset-bottom));background:#f7faf8;border-top:1px solid #e5ebe7;flex:none}
+.composer{display:flex;align-items:flex-end;gap:10px;max-width:920px;margin:auto}
+.composer textarea{resize:none;min-height:44px;max-height:140px;flex:1;border:1px solid #e0e8e3;border-radius:12px;padding:12px 14px;font:14px inherit;outline:none;background:#fff}
+.composer textarea:focus,.key-input:focus{border-color:#86c9b6;box-shadow:0 0 0 3px #128c7e16}
+.send{height:44px;width:48px;border:0;border-radius:12px;color:white;background:var(--green2);font-size:19px;cursor:pointer}.send:disabled{opacity:.5;cursor:wait}
+.hint{text-align:center;color:#87938e;font-size:10px;margin-top:8px}
+.modal-back{position:fixed;inset:0;background:#10211dcc;display:none;place-items:center;padding:18px;z-index:6}.modal-back.show{display:grid}
+.modal{width:min(480px,100%);background:#fff;border-radius:16px;padding:23px;box-shadow:var(--shadow)}.modal h2{margin:0 0 8px;font-size:19px}.modal p{font-size:13px;color:var(--muted);line-height:1.5}
+.key-input{width:100%;border:1px solid #dce5e0;border-radius:9px;padding:12px;font-size:14px;outline:none}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.secondary{background:#edf2ef;color:#31413a}.notice{font-size:11px!important;margin-bottom:0}
+.mobile-back,.mobile-close{display:none}
+@media(max-width:760px){body{padding:0;background:#fff;display:block}.app{width:100%;height:100dvh;min-height:0;border-radius:0;grid-template-columns:1fr;box-shadow:none}.sidebar{display:none}.sidebar.open{display:flex;position:fixed;inset:0 auto 0 0;width:min(360px,88vw);height:100dvh;background:#fff;z-index:5;box-shadow:0 0 0 100vw #10211a66}.main{height:100dvh}.topbar{padding:0 10px;height:62px;gap:6px}.mobile-back,.mobile-close{display:block}.mobile-close{font-size:22px}.model-select{max-width:125px;padding:8px 6px}.key-btn{padding:9px;font-size:12px}.messages{padding:18px 13px}.bubble{max-width:88%}.welcome{padding:24px 20px}.composer-area{padding:10px 10px max(10px,env(safe-area-inset-bottom))}.composer{gap:7px}.send{width:44px}.top-meta p{font-size:11px}.scroll-bottom{right:14px;bottom:88px}}
+@media(max-width:390px){.model-select{max-width:100px}.top-meta strong{font-size:14px}.key-btn{font-size:11px;padding:8px}.topbar{gap:4px}.topbar>.avatar{width:34px!important;height:34px!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head">
+      <div class="brand"><span class="logo">✦</span> Horde Chat</div>
+      <div><button class="iconbtn mobile-close" id="closeChats" title="Fechar conversas" aria-label="Fechar conversas">×</button><button class="iconbtn" id="newChatSide" title="Nova conversa" aria-label="Nova conversa">＋</button></div>
+    </div>
+    <div class="search"><input id="search" placeholder="Buscar conversa" aria-label="Buscar conversa"></div>
+    <div class="chat-list" id="chatList"></div>
+    <div class="side-footer">Conectado à AI Horde · suas conversas ficam neste navegador</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="iconbtn mobile-back" id="openChats" title="Ver conversas" aria-label="Ver conversas">☰</button>
+      <button class="iconbtn mobile-back" id="newChatMobile" title="Nova conversa" aria-label="Nova conversa">＋</button>
+      <div class="avatar" style="width:40px;height:40px">✦</div>
+      <div class="top-meta"><strong>Horde Chat</strong><p id="status">IA voluntária · pronta para conversar</p></div>
+      <div class="top-actions"><select id="model" class="model-select" title="Modelo de IA"><option value="">Carregando modelos…</option></select><button class="key-btn" id="openKey">🔑 Chave API</button></div>
+    </header>
+    <section class="messages" id="messages" aria-live="polite"><div class="welcome" id="welcome"><div class="big">💬</div><h2>Converse com a AI Horde</h2><p>Escolha um modelo, cole sua chave da AI Horde e comece a conversar. A chave fica salva somente nesta sessão do navegador.</p></div></section>
+    <button class="scroll-bottom" id="scrollBottom" title="Ir para o fim da conversa" aria-label="Rolar para o fim da conversa">↓</button>
+    <div class="composer-area"><form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Digite uma mensagem…" aria-label="Mensagem"></textarea><button class="send" id="send" type="submit" aria-label="Enviar">➤</button></form><div class="hint">Enter envia · Shift + Enter pula linha · Respostas podem demorar, pois os modelos são executados por voluntários.</div></div>
+  </main>
+</div>
+<div class="modal-back" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Chave da AI Horde</h2><p>Cole sua chave para usar sua conta e ter prioridade na fila. Sem chave, você pode tentar como usuário anônimo, com prioridade menor.</p><input class="key-input" id="apiKey" type="password" autocomplete="off" placeholder="Cole sua chave API aqui"><p class="notice">A chave é mantida apenas na memória desta aba e não é enviada a nenhum outro serviço além da AI Horde.</p><div class="modal-actions"><button class="key-btn secondary" id="cancelKey">Cancelar</button><button class="key-btn" id="saveKey">Usar chave</button></div></div></div>
+<script>
+const API = 'https://oai.aihorde.net/v1';
+let apiKey = sessionStorage.getItem('aihorde_key') || '';
+let chats = JSON.parse(localStorage.getItem('aihorde_chats') || '[]');
+let activeId = null;
+let busy = false;
+const $ = id => document.getElementById(id);
+const messages = $('messages'), prompt = $('prompt');
+
+function saveChats(){ localStorage.setItem('aihorde_chats', JSON.stringify(chats)) }
+function current(){ return chats.find(c => c.id === activeId) }
+function stamp(){ return new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'}) }
+
+function newChat(){
+  const c = {id: Date.now().toString(), title: 'Nova conversa', messages: []};
+  chats.unshift(c);
+  activeId = c.id;
+  saveChats();
+  renderAll();
+  $('sidebar').classList.remove('open');
+  prompt.focus();
+}
+
+function deleteChat(id){
+  const chat = chats.find(c => c.id === id);
+  if(!chat) return;
+  const label = chat.title || 'esta conversa';
+  if(!confirm(`Excluir "${label}"? Esta ação não pode ser desfeita.`)) return;
+  const index = chats.findIndex(c => c.id === id);
+  chats = chats.filter(c => c.id !== id);
+  if(activeId === id){
+    activeId = chats.length ? chats[Math.min(index, chats.length - 1)].id : null;
+  }
+  saveChats();
+  renderAll();
+}
+
+function htmlEscape(s){
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderAll(){ renderList(); renderMessages() }
+
+function renderList(){
+  const q = $('search').value.toLowerCase();
+  $('chatList').innerHTML = chats.filter(c => (c.title || '').toLowerCase().includes(q)).map(c => `
+    <div class="chat-item ${c.id === activeId ? 'active' : ''}" data-id="${htmlEscape(c.id)}">
+      <div class="avatar">💬</div>
+      <div class="chat-info">
+        <strong>${htmlEscape(c.title || 'Nova conversa')}</strong>
+        <p>${htmlEscape(c.messages?.at(-1)?.content || 'Nova conversa')}</p>
+      </div>
+      <button class="delete-chat" data-delete="${htmlEscape(c.id)}" title="Excluir conversa" aria-label="Excluir conversa ${htmlEscape(c.title || 'Nova conversa')}">🗑</button>
+    </div>
+  `).join('') || '<div style="padding:20px;color:#7a8982;font-size:13px">Nenhuma conversa ainda</div>';
+
+  document.querySelectorAll('.chat-item').forEach(el => el.onclick = e => {
+    if(e.target.closest('.delete-chat')) return;
+    activeId = el.dataset.id;
+    renderAll();
+    $('sidebar').classList.remove('open');
+  });
+  document.querySelectorAll('.delete-chat').forEach(btn => btn.onclick = e => {
+    e.stopPropagation();
+    deleteChat(btn.dataset.delete);
+  });
+}
+
+function updateScrollButton(){
+  const atBottom = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 80;
+  $('scrollBottom').classList.toggle('show', messages.scrollHeight > messages.clientHeight + 80 && !atBottom);
+}
+function scrollToBottom(){ messages.scrollTo({top: messages.scrollHeight, behavior: 'smooth'}) }
+
+function renderMessages(){
+  const c = current();
+  const wasAtBottom = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 80;
+  messages.innerHTML = '';
+  if(!c || !c.messages.length){
+    messages.innerHTML = '<div class="welcome" id="welcome"><div class="big">💬</div><h2>Converse com a AI Horde</h2><p>Escolha um modelo, cole sua chave da AI Horde e comece a conversar. A chave fica salva somente nesta sessão do navegador.</p></div>';
+    updateScrollButton();
+    return;
+  }
+  for(const m of c.messages){
+    const b = document.createElement('div');
+    b.className = 'bubble ' + (m.role === 'user' ? 'user' : 'assistant') + (m.error ? ' error' : '');
+    b.innerHTML = `${htmlEscape(m.content)}<div class="time">${htmlEscape(m.time || '')}</div>`;
+    messages.appendChild(b);
+  }
+  // Só rola para o final se o usuário já estava no final antes de renderizar
+  if(wasAtBottom) messages.scrollTop = messages.scrollHeight;
+  updateScrollButton();
+}
+
+// --- CORREÇÃO DO CARREGAMENTO DE MODELOS ---
+async function loadModels(){
+  const modelSelect = $('model');
+  const statusEl = $('status');
+  
+  modelSelect.innerHTML = '<option value="">Carregando…</option>';
+  statusEl.textContent = 'Buscando modelos disponíveis…';
+
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
+
+    const r = await fetch(API + '/models', { signal: controller.signal });
+    clearTimeout(timeoutId);
+
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    
+    const d = await r.json();
+    const rawList = d.data || d || [];
+    const list = rawList.map(x => typeof x === 'string' ? x : (x.id || x.name)).filter(Boolean);
+
+    if(list.length > 0){
+      modelSelect.innerHTML = list.map(x => `<option value="${htmlEscape(x)}">${htmlEscape(x)}</option>`).join('');
+      statusEl.textContent = `${list.length} modelo${list.length === 1 ? '' : 's'} disponível${list.length === 1 ? '' : 'is'} · pronta para conversar`;
+    } else {
+      throw new Error('Lista vazia');
+    }
+  } catch(err) {
+    console.warn('Falha ao carregar modelos:', err);
+    modelSelect.innerHTML = '<option value="Horde-Default">Horde-Default (padrão)</option>';
+    statusEl.textContent = 'Não foi possível listar modelos · usando padrão';
+  }
+}
+
+function openModal(){ $('apiKey').value = apiKey; $('modal').classList.add('show'); setTimeout(() => $('apiKey').focus(), 50) }
+function closeModal(){ $('modal').classList.remove('show') }
+
+$('openKey').onclick = openModal;
+$('cancelKey').onclick = closeModal;
+$('saveKey').onclick = () => {
+  apiKey = $('apiKey').value.trim();
+  if(apiKey) sessionStorage.setItem('aihorde_key', apiKey);
+  else sessionStorage.removeItem('aihorde_key');
+  closeModal();
+  $('status').textContent = apiKey ? 'Chave configurada · pronta para conversar' : 'Modo anônimo · prioridade menor';
+};
+$('modal').addEventListener('click', e => { if(e.target === $('modal')) closeModal() });
+
+$('newChatSide').onclick = newChat;
+$('newChatMobile').onclick = newChat;
+$('search').oninput = renderList;
+$('openChats').onclick = () => $('sidebar').classList.add('open');
+$('closeChats').onclick = () => $('sidebar').classList.remove('open');
+$('scrollBottom').onclick = scrollToBottom;
+messages.addEventListener('scroll', updateScrollButton);
+
+prompt.addEventListener('input', () => {
+  prompt.style.height = 'auto';
+  prompt.style.height = Math.min(prompt.scrollHeight, 140) + 'px';
+});
+prompt.addEventListener('keydown', e => {
+  if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); $('form').requestSubmit() }
+});
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = prompt.value.trim();
+  if(!text || busy) return;
+  if(!current()) newChat();
+  const c = current();
+  c.messages.push({role: 'user', content: text, time: stamp()});
+  if(c.messages.length === 1) c.title = text.slice(0, 34) + (text.length > 34 ? '…' : '');
+  saveChats();
+  prompt.value = '';
+  prompt.style.height = 'auto';
+  renderAll();
+  
+  // Rola para o final após enviar a mensagem do usuário
+  messages.scrollTop = messages.scrollHeight;
+  
+  const typing = document.createElement('div');
+  typing.className = 'typing';
+  typing.textContent = 'Aguardando um trabalhador da AI Horde…';
+  messages.appendChild(typing);
+  messages.scrollTop = messages.scrollHeight;
+  updateScrollButton();
+  
+  busy = true;
+  $('send').disabled = true;
+
+  try {
+    const chosen = $('model').value || 'Horde-Default';
+    const payload = {
+      model: chosen,
+      messages: c.messages.filter(m => !m.error).map(m => ({role: m.role, content: m.content})),
+      max_tokens: 700,
+      horde: {include_reasoning: false}
+    };
+    const headers = {'Content-Type': 'application/json'};
+    if(apiKey) headers.Authorization = 'Bearer ' + apiKey;
+    
+    const res = await fetch(API + '/chat/completions', {method: 'POST', headers, body: JSON.stringify(payload)});
+    const data = await res.json().catch(() => ({}));
+    if(!res.ok) throw new Error(data?.error?.message || data?.detail || data?.message || `Erro HTTP ${res.status}`);
+    
+    const answer = data.choices?.[0]?.message?.content || data.choices?.[0]?.text || 'A AI Horde retornou uma resposta vazia.';
+    c.messages.push({role: 'assistant', content: answer, time: stamp()});
+  } catch(err) {
+    c.messages.push({
+      role: 'assistant',
+      content: 'Não consegui obter resposta: ' + err.message + '\n\nConfira sua chave e tente novamente. Como a AI Horde depende de trabalhadores voluntários, pode haver fila ou indisponibilidade temporária.',
+      time: stamp(),
+      error: true
+    });
+  } finally {
+    busy = false;
+    $('send').disabled = false;
+    saveChats();
+    
+    // Guarda se o usuário estava no final antes de re-renderizar
+    const wasAtBottom = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 80;
+    renderAll();
+    // Só rola se o usuário estava no final (ou se acabou de receber a resposta e não mexeu)
+    if(wasAtBottom) messages.scrollTop = messages.scrollHeight;
+    updateScrollButton();
+    prompt.focus();
+  }
+});
+
+if(chats.length){ activeId = chats[0].id; renderAll() } else renderAll();
+loadModels();
+if(!apiKey) setTimeout(openModal, 450);
+</script>
+</body>
+</html>
