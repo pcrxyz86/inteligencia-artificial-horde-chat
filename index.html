@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#075e54">
 <title>Horde Chat</title>
-<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=zqwzfPEKBHcbx8F24-LOJuYlDyOANXazsrLixXaVLNltOx0Twr8-c1wJNxPs__baY-RKAwAMpuLuCmIKr0BJ7A" charset="UTF-8"></script><style>
+<script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=6WXXCgZV7dz2LW3lq-6s2fBZOIY4v76PBlM9rfIOqNKzIBAyrkIQY1ouU521AQvzmYxXgtPbufpnGK1-txmqDg" charset="UTF-8"></script><style>
 :root{--green:#075e54;--green2:#128c7e;--lime:#25d366;--bg:#d9ded9;--panel:#fff;--ink:#17221f;--muted:#66736e;--line:#e8eeeb;--out:#d9fdd3;--in:#fff;--shadow:0 12px 36px #263c3220}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#075e54 0 190px,#d9ded9 190px);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:22px}
@@ -52,7 +52,7 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;ba
 .composer textarea{resize:none;min-height:44px;max-height:140px;flex:1;border:1px solid #e0e8e3;border-radius:12px;padding:12px 14px;font:14px inherit;outline:none;background:#fff}
 .composer textarea:focus,.key-input:focus{border-color:#86c9b6;box-shadow:0 0 0 3px #128c7e16}
 .send{height:44px;width:48px;border:0;border-radius:12px;color:white;background:var(--green2);font-size:19px;cursor:pointer;flex:none}.send:disabled{opacity:.5;cursor:wait}
-.mic-btn{height:44px;width:46px;flex:none;border:1px solid #d8e8e1;border-radius:14px;background:rgba(255,255,255,.74);color:var(--green2);display:grid;place-items:center;cursor:pointer;position:relative;transition:all .2s ease}.mic-btn:hover{background:#e8f7f0;transform:translateY(-1px)}.mic-btn svg{width:21px;height:21px;position:relative;z-index:1}.mic-btn.listening{color:#fff;background:#e94f68;border-color:#e94f68;box-shadow:0 0 0 0 rgba(233,79,104,.42);animation:micPulse 1.35s infinite}.mic-btn.listening:before,.mic-btn.listening:after{content:"";position:absolute;inset:-4px;border:2px solid rgba(233,79,104,.45);border-radius:17px;animation:micWave 1.35s infinite}.mic-btn.listening:after{animation-delay:.65s}@keyframes micPulse{50%{box-shadow:0 0 0 7px rgba(233,79,104,.12)}}@keyframes micWave{0%{transform:scale(.88);opacity:.9}100%{transform:scale(1.35);opacity:0}}.mic-feedback{min-height:15px;text-align:center;color:#637d72;font-size:11px;margin-top:5px}.mic-feedback.active{color:#d7425b;font-weight:650}
+.mic-btn{height:48px;width:50px;flex:none;border:1px solid rgba(18,140,126,.2);border-radius:17px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(220,250,241,.9));color:#087e73;display:grid;place-items:center;cursor:pointer;position:relative;isolation:isolate;transition:transform .22s ease,box-shadow .22s ease,background .22s ease;box-shadow:0 5px 14px rgba(18,140,126,.14),inset 0 1px 0 #fff}.mic-btn:hover{background:linear-gradient(145deg,#fff,#d5f7ec);transform:translateY(-2px);box-shadow:0 8px 19px rgba(18,140,126,.22)}.mic-btn svg{width:23px;height:23px;position:relative;z-index:2;transition:transform .2s ease}.mic-btn.listening{color:white;background:linear-gradient(145deg,#ff6f91,#ed3f68 55%,#d92763);border-color:rgba(255,255,255,.7);box-shadow:0 0 0 4px rgba(244,69,112,.12),0 8px 22px rgba(211,39,88,.38);animation:micHeartbeat 1.45s ease-in-out infinite}.mic-btn.listening svg{animation:micIcon 1.2s ease-in-out infinite}.mic-btn.listening:before,.mic-btn.listening:after{content:"";position:absolute;z-index:-1;inset:-5px;border-radius:21px;background:conic-gradient(from 0deg,rgba(255,101,145,.02),rgba(255,101,145,.52),rgba(143,120,255,.4),rgba(255,101,145,.02));animation:micOrbit 2.4s linear infinite}.mic-btn.listening:after{inset:-9px;background:rgba(255,103,143,.13);filter:blur(5px);animation:micAura 1.55s ease-out infinite}.mic-btn:disabled{opacity:.5;cursor:not-allowed}@keyframes micHeartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}@keyframes micIcon{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@keyframes micOrbit{to{transform:rotate(360deg)}}@keyframes micAura{0%{transform:scale(.86);opacity:.8}100%{transform:scale(1.55);opacity:0}}.mic-status{min-height:22px;display:flex;justify-content:center;align-items:center;gap:9px;margin-top:5px}.mic-feedback{color:#637d72;font-size:11px;text-align:center}.mic-feedback.active{color:#d7425b;font-weight:700}.mic-timer{display:none;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:#f1f4f3;color:#687872;font-size:11px;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.04em}.mic-timer.show{display:inline-flex}.mic-timer:before{content:"";width:6px;height:6px;border-radius:50%;background:#ef496f}.mic-timer.recording{background:#fff0f3;color:#cf315a}.mic-timer.recording:before{animation:timerBlink 1s infinite}@keyframes timerBlink{50%{opacity:.3;transform:scale(.75)}}
 .hint{text-align:center;color:#87938e;font-size:10px;margin-top:8px}
 .modal-back{position:fixed;inset:0;background:#10211dcc;display:none;place-items:center;padding:18px;z-index:6}.modal-back.show{display:grid}
 .modal{width:min(480px,100%);background:#fff;border-radius:16px;padding:23px;box-shadow:var(--shadow)}.modal h2{margin:0 0 8px;font-size:19px}.modal p{font-size:13px;color:var(--muted);line-height:1.5}
@@ -83,7 +83,7 @@ body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;ba
     </header>
     <section class="messages" id="messages" aria-live="polite"><div class="welcome" id="welcome"><div class="big">💬</div><h2>Converse com a AI Horde</h2><p>Para usar o chat, é obrigatório informar uma chave API da AI Horde. Ela fica salva somente nesta sessão do navegador.</p></div></section>
     <button class="scroll-bottom" id="scrollBottom" title="Ir para o fim da conversa" aria-label="Rolar para o fim da conversa">↓</button>
-    <div class="composer-area"><form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Digite ou fale sua mensagem…" aria-label="Mensagem"></textarea><button class="mic-btn" id="micBtn" type="button" title="Falar mensagem" aria-label="Falar mensagem" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="send" id="send" type="submit" aria-label="Enviar">➤</button></form><div class="mic-feedback" id="micFeedback" aria-live="polite"></div><div class="hint">Enter envia · Shift + Enter pula linha · Respostas podem demorar, pois os modelos são executados por voluntários.</div></div>
+    <div class="composer-area"><form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Digite ou fale sua mensagem…" aria-label="Mensagem"></textarea><button class="mic-btn" id="micBtn" type="button" title="Falar mensagem" aria-label="Falar mensagem" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="2"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="send" id="send" type="submit" aria-label="Enviar">➤</button></form><div class="mic-status"><div class="mic-feedback" id="micFeedback" aria-live="polite"></div><span class="mic-timer" id="micTimer" aria-live="off">00:00</span></div><div class="hint">Enter envia · Shift + Enter pula linha · Respostas podem demorar, pois os modelos são executados por voluntários.</div></div>
   </main>
 </div>
 <div class="modal-back" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle">Chave da AI Horde</h2><p>É obrigatório informar uma chave API da AI Horde para usar o chat, inclusive no modo básico. Cole sua chave abaixo; ela será usada somente para conectar à AI Horde.</p><a class="key-btn get-key" href="https://aihorde.net/register" target="_blank" rel="noopener noreferrer">Ir ao site da AI Horde para pegar a chave ↗</a><input class="key-input" id="apiKey" type="password" autocomplete="off" placeholder="Cole sua chave API aqui"><p class="notice" id="keyNotice">A chave é mantida apenas na memória desta aba e não é enviada a nenhum outro serviço além da AI Horde.</p><div class="modal-actions"><button class="key-btn secondary" id="cancelKey">Cancelar</button><button class="key-btn" id="saveKey">Usar chave</button></div></div></div>
@@ -251,57 +251,141 @@ $('closeChats').onclick = () => $('sidebar').classList.remove('open');
 $('scrollBottom').onclick = scrollToBottom;
 messages.addEventListener('scroll', updateScrollButton);
 
-// Entrada de voz pelo reconhecimento de fala disponível no navegador.
+// Ditado por voz: um clique inicia; outro clique encerra e deixa a transcrição pronta.
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-const micBtn = $('micBtn'), micFeedback = $('micFeedback');
-let recognition = null, micListening = false;
+const micBtn = $('micBtn'), micFeedback = $('micFeedback'), micTimer = $('micTimer');
+let recognition = null, micSessionActive = false, micStarting = false;
+let voiceStartedAt = 0, voiceTimerInterval = null, voiceBase = '', voiceFinal = '', voiceInterim = '';
+let voiceRestartTimer = null, voiceFatalError = false;
+function formatVoiceTime(seconds){
+  const mm = Math.floor(seconds / 60).toString().padStart(2,'0');
+  const ss = Math.floor(seconds % 60).toString().padStart(2,'0');
+  return mm + ':' + ss;
+}
+function updateVoiceTimer(){
+  if(!voiceStartedAt) return;
+  micTimer.textContent = formatVoiceTime((Date.now() - voiceStartedAt) / 1000);
+}
+function setVoiceText(){
+  const pieces = [voiceBase, voiceFinal.trim(), voiceInterim.trim()].filter(Boolean);
+  prompt.value = pieces.join(' ');
+  prompt.dispatchEvent(new Event('input', {bubbles:true}));
+}
+function resetMicButton(){
+  micBtn.classList.remove('listening');
+  micBtn.setAttribute('aria-pressed','false');
+  micBtn.setAttribute('aria-label','Iniciar gravação de voz');
+  micBtn.title = 'Clique para começar a gravar';
+}
+function endVoiceSession(message){
+  micSessionActive = false;
+  micStarting = false;
+  clearTimeout(voiceRestartTimer);
+  clearInterval(voiceTimerInterval);
+  voiceTimerInterval = null;
+  micTimer.classList.remove('recording');
+  resetMicButton();
+  if(message){ micFeedback.textContent = message; micFeedback.classList.remove('active'); }
+}
 if(SpeechRecognition){
   recognition = new SpeechRecognition();
   recognition.lang = 'pt-BR';
   recognition.interimResults = true;
-  recognition.continuous = false;
+  recognition.continuous = true;
   recognition.onstart = () => {
-    micListening = true;
+    if(!micSessionActive) return;
+    micStarting = false;
     micBtn.classList.add('listening');
-    micBtn.setAttribute('aria-pressed', 'true');
-    micBtn.setAttribute('aria-label', 'Parar gravação de voz');
-    micBtn.title = 'Parar gravação';
-    micFeedback.textContent = 'Escutando… toque no microfone para parar.';
+    micBtn.setAttribute('aria-pressed','true');
+    micBtn.setAttribute('aria-label','Parar gravação de voz');
+    micBtn.title = 'Clique novamente para parar a gravação';
+    micFeedback.textContent = 'Gravando — clique no microfone para parar';
     micFeedback.classList.add('active');
   };
   recognition.onresult = event => {
-    let finalText = '';
+    let nextFinal = '', nextInterim = '';
     for(let i = event.resultIndex; i < event.results.length; i++){
-      if(event.results[i].isFinal) finalText += event.results[i][0].transcript;
+      const text = event.results[i][0].transcript;
+      if(event.results[i].isFinal) nextFinal += text;
+      else nextInterim += text;
     }
-    if(finalText.trim()){
-      const before = prompt.value.trim();
-      prompt.value = (before ? before + ' ' : '') + finalText.trim();
-      prompt.dispatchEvent(new Event('input', {bubbles:true}));
-    }
+    if(nextFinal.trim()) voiceFinal = (voiceFinal + ' ' + nextFinal.trim()).trim();
+    voiceInterim = nextInterim.trim();
+    setVoiceText();
   };
   recognition.onerror = event => {
-    const errors = { 'not-allowed':'Permita o acesso ao microfone nas configurações do navegador.', 'no-speech':'Não detectei fala. Toque no microfone e tente novamente.', 'network':'O reconhecimento de voz está indisponível no momento.' };
-    micFeedback.textContent = errors[event.error] || 'Não foi possível iniciar o microfone. Tente novamente.';
+    const errors = {
+      'not-allowed':'Acesso ao microfone bloqueado. Libere a permissão no navegador e tente de novo.',
+      'service-not-allowed':'O navegador não autorizou o reconhecimento de voz.',
+      'network':'Reconhecimento de voz sem conexão. Verifique a internet e tente de novo.',
+      'no-speech':'Ainda gravando; não detectei fala. Clique no microfone para encerrar.'
+    };
+    const message = errors[event.error];
+    if(message) micFeedback.textContent = message;
+    if(['not-allowed','service-not-allowed','audio-capture','network'].includes(event.error)){
+      voiceFatalError = true;
+      endVoiceSession(message || 'Não foi possível acessar o microfone.');
+    }
   };
   recognition.onend = () => {
-    micListening = false;
-    micBtn.classList.remove('listening');
-    micBtn.setAttribute('aria-pressed', 'false');
-    micBtn.setAttribute('aria-label', 'Falar mensagem');
-    micBtn.title = 'Falar mensagem';
+    micStarting = false;
+    if(micSessionActive && !voiceFatalError){
+      // Alguns navegadores encerram o reconhecimento após uma pausa; mantém a gravação ativa até o segundo clique.
+      micFeedback.textContent = 'Reconectando o microfone…';
+      micFeedback.classList.add('active');
+      clearTimeout(voiceRestartTimer);
+      voiceRestartTimer = setTimeout(() => {
+        if(!micSessionActive) return;
+        try { micStarting = true; recognition.start(); }
+        catch(err){ voiceRestartTimer = setTimeout(() => { if(micSessionActive){ try { micStarting = true; recognition.start(); } catch(_){} } }, 500); }
+      }, 250);
+      return;
+    }
+    setVoiceText();
+    if(micFeedback.textContent === 'Reconectando o microfone…' || micFeedback.textContent === 'Finalizando gravação…'){
+      micFeedback.textContent = prompt.value.trim() ? 'Gravação concluída — revise e toque em enviar.' : 'Gravação encerrada.';
+    }
     micFeedback.classList.remove('active');
-    if(!micFeedback.textContent.startsWith('Não') && !micFeedback.textContent.startsWith('Permita')) micFeedback.textContent = prompt.value.trim() ? 'Voz transcrita. Revise e toque em enviar.' : '';
   };
   micBtn.onclick = () => {
-    if(micListening) recognition.stop();
-    else { micFeedback.textContent = ''; try { recognition.start(); } catch(err) { micFeedback.textContent = 'O microfone já está iniciando. Aguarde um instante.'; } }
+    if(micSessionActive){
+      // Clique de parada: mantém a transcrição no campo e não envia automaticamente.
+      micSessionActive = false;
+      voiceFatalError = false;
+      clearTimeout(voiceRestartTimer);
+      try { recognition.stop(); } catch(err) { setVoiceText(); }
+      updateVoiceTimer();
+      clearInterval(voiceTimerInterval);
+      voiceTimerInterval = null;
+      micTimer.classList.remove('recording');
+      resetMicButton();
+      micFeedback.textContent = 'Finalizando gravação…';
+      micFeedback.classList.remove('active');
+      return;
+    }
+    voiceBase = prompt.value.trim();
+    voiceFinal = '';
+    voiceInterim = '';
+    voiceFatalError = false;
+    micSessionActive = true;
+    micStarting = true;
+    voiceStartedAt = Date.now();
+    micTimer.textContent = '00:00';
+    micTimer.classList.add('show','recording');
+    micFeedback.textContent = 'Iniciando microfone…';
+    micFeedback.classList.add('active');
+    clearInterval(voiceTimerInterval);
+    voiceTimerInterval = setInterval(updateVoiceTimer, 250);
+    try { recognition.start(); }
+    catch(err){
+      micStarting = false;
+      endVoiceSession('Não foi possível iniciar. Verifique a permissão do microfone e tente novamente.');
+    }
   };
 } else {
   micBtn.disabled = true;
   micBtn.title = 'O reconhecimento de voz não é compatível com este navegador';
-  micFeedback.textContent = 'O ditado por voz não é compatível com este navegador. Tente Chrome ou Edge.';
-  micBtn.style.opacity = '.5';
+  micFeedback.textContent = 'Ditado por voz indisponível neste navegador. Tente Chrome ou Edge.';
   micBtn.style.cursor = 'not-allowed';
 }
 
